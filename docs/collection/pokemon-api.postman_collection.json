@@ -1,0 +1,50 @@
+{
+  "info": {
+    "_postman_id": "f8ec6020-79e8-4bde-85ad-c4231025ed03",
+    "name": "pokemon-api",
+    "description": "Collection para importar no Thunder Client. Faça login, copie o token e atualize a variável token. O exemplo POST bem-sucedido deve ser executado antes do seed; após carregar as 1.025 espécies ele retorna 409 para IDs já ocupados.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "testEmail", "value": "treinador@example.com" },
+    { "key": "testPassword", "value": "Pokemon123!" }
+  ],
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        { "name": "Register user", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Treinador\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/register" } },
+        { "name": "Register duplicate email (409)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Treinador\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/register" } },
+        { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" } },
+        { "name": "Login invalid password (401)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"wrong-password\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" } },
+        { "name": "Get current user", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/api/auth/me" } },
+        { "name": "Get current user without token (401)", "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" } },
+        { "name": "Logout", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/api/auth/logout" } }
+      ]
+    },
+    {
+      "name": "pokemon",
+      "item": [
+        { "name": "List all Pokemon", "request": { "method": "GET", "url": "{{baseUrl}}/api/pokemon" } },
+        { "name": "Filter Pokemon by type", "request": { "method": "GET", "url": "{{baseUrl}}/api/pokemon?type=fire" } },
+        { "name": "Filter Pokemon with Mega Evolution", "request": { "method": "GET", "url": "{{baseUrl}}/api/pokemon?hasMegaEvolution=true" } },
+        { "name": "Invalid type filter (400)", "request": { "method": "GET", "url": "{{baseUrl}}/api/pokemon?type=light" } },
+        { "name": "Get Pokemon #6", "request": { "method": "GET", "url": "{{baseUrl}}/api/pokemon/6" } },
+        { "name": "Get route not found (404)", "request": { "method": "GET", "url": "{{baseUrl}}/api/pokemons" } },
+        { "name": "Invalid Pokédex id (400)", "request": { "method": "GET", "url": "{{baseUrl}}/api/pokemon/abc" } },
+        { "name": "Create Pokemon (201 on empty database; 409 after seed)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"id\": 1025,\n  \"name\": \"Pecharunt\",\n  \"types\": [\"poison\", \"ghost\"],\n  \"hasMegaEvolution\": false\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/pokemon" } },
+        { "name": "Create Pokemon without token (401)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"id\": 1025,\n  \"name\": \"Pecharunt\",\n  \"types\": [\"poison\", \"ghost\"],\n  \"hasMegaEvolution\": false\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/pokemon" } },
+        { "name": "Create duplicate id after seed (409)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"id\": 6,\n  \"name\": \"Charizard\",\n  \"types\": [\"fire\", \"flying\"],\n  \"hasMegaEvolution\": true\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/pokemon" } },
+        { "name": "Create invalid Pokemon (400)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"id\": 0,\n  \"name\": \"\",\n  \"types\": [],\n  \"hasMegaEvolution\": \"no\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/pokemon" } },
+        { "name": "Update Pokemon #6 (200)", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"id\": 6,\n  \"name\": \"Charizard\",\n  \"types\": [\"fire\", \"flying\"],\n  \"hasMegaEvolution\": true\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/pokemon/6" } },
+        { "name": "Update Pokemon #6 (invalid body - 400)", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"id\": 5,\n  \"name\": \"Charizard\",\n  \"types\": [\"fire\", \"flying\"],\n  \"hasMegaEvolution\": true\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/pokemon/6" } },
+        { "name": "Delete Pokemon #1025 (204; destructive)", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/api/pokemon/1025" } },
+        { "name": "Delete Pokemon not found (404)", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/api/pokemon/1025" } },
+        { "name": "Restore Pecharunt after delete test (201)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"id\": 1025,\n  \"name\": \"Pecharunt\",\n  \"types\": [\"poison\", \"ghost\"],\n  \"hasMegaEvolution\": false\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/pokemon" } },
+        { "name": "Method not allowed (405 and Allow)", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/pokemon/6" } }
+      ]
+    }
+  ]
+}

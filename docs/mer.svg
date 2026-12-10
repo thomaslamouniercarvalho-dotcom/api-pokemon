@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+  <rect width="900" height="330" rx="16" fill="#f8fafc"/>
+  <text x="450" y="42" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#172554">MER — Pokédex</text>
+  <rect x="100" y="125" width="220" height="100" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <text x="210" y="170" text-anchor="middle" font-family="Arial" font-size="23" font-weight="bold" fill="#1e3a8a">TYPE</text>
+  <text x="210" y="200" text-anchor="middle" font-family="Arial" font-size="16" fill="#1e3a8a">name</text>
+  <rect x="580" y="125" width="220" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+  <text x="690" y="170" text-anchor="middle" font-family="Arial" font-size="23" font-weight="bold" fill="#14532d">POKÉMON</text>
+  <text x="690" y="200" text-anchor="middle" font-family="Arial" font-size="16" fill="#14532d">number · name · mega</text>
+  <path d="M330 155 H565" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M330 195 H565" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="448" y="140" text-anchor="middle" font-family="Arial" font-size="15" fill="#334155">primary type (1:N)</text>
+  <text x="448" y="222" text-anchor="middle" font-family="Arial" font-size="15" fill="#334155">secondary type (0..1:N)</text>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+</svg>

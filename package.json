@@ -1,0 +1,22 @@
+{
+  "name": "pokemon-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "schema": "node src/database/schema.js",
+    "seed": "node src/database/seed.js",
+    "test:seed-file": "node src/database/check-seed-file.js",
+    "test:seed": "node src/database/check-seed.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.14.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
